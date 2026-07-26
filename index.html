@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prep CuteEng - Góc Luyện Tiếng Anh 7 lên 8</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Be Vietnam Pro & Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        pinkPastel: '#FFF0F5',
+                        lavenderPastel: '#E6E6FA',
+                        accentPink: '#FF69B4',
+                        softPurple: '#D8B4FE',
+                        goldWarm: '#F59E0B'
+                    },
+                    fontFamily: {
+                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                        cute: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFF0F5 0%, #F3E8FF 50%, #E0F2FE 100%);
+            min-height: 100vh;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 193, 0.45);
+            box-shadow: 0 10px 30px rgba(244, 63, 94, 0.08);
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        /* Highlight styled text for pronunciation/stress */
+        .highlight-part {
+            background-color: #fecdd3;
+            color: #e11d48;
+            font-weight: 800;
+            padding: 0 4px;
+            border-radius: 4px;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffe4e6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fda4af;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fb7185;
+        }
+
+        .animated-gradient-text {
+            background: linear-gradient(135deg, #e11d48, #9333ea, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <!-- Header / Navbar Style Prep.vn -->
+    <header class="sticky top-0 z-50 glass-card border-b border-rose-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-rose-400 via-pink-400 to-purple-400 flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg shadow-rose-200 transform hover:scale-105 transition">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="font-cute font-bold text-xl sm:text-2xl animated-gradient-text tracking-wide">Prep CuteEng</span>
+                    <span class="block text-[10px] sm:text-xs text-rose-500 font-semibold tracking-widest uppercase">Ôn Hè Tiếng Anh 7 lên 8</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-1 sm:space-x-2">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center space-x-2 bg-rose-500 text-white shadow-md shadow-rose-200">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Trang Chủ</span>
+                </button>
+                <button onclick="switchTab('grammar')" id="nav-grammar" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-rose-600 hover:bg-rose-50 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>12 Chuyên Đề 🌸</span>
+                </button>
+                <button onclick="switchTab('flashcards')" id="nav-flashcards" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-rose-600 hover:bg-rose-50 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Sổ Từ Vựng</span>
+                </button>
+                <button onclick="switchTab('practice')" id="nav-practice" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-rose-600 hover:bg-rose-50 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>10 Đề Tự Luyện</span>
+                </button>
+            </nav>
+
+            <!-- User Badge -->
+            <div class="flex items-center space-x-3">
+                <div class="px-3.5 py-1.5 rounded-full bg-rose-100 border border-rose-200 flex items-center space-x-2 text-rose-700 font-medium text-xs">
+                    <i class="fa-solid fa-crown text-amber-500"></i>
+                    <span class="hidden sm:inline">Học Sinh</span> <span>Lớp 8</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom Nav -->
+        <div class="md:hidden flex items-center justify-around bg-white/90 border-t border-rose-100 py-2 px-2 text-xs font-semibold text-gray-600">
+            <button onclick="switchTab('dashboard')" class="flex flex-col items-center py-1 px-2 text-rose-600">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Trang Chủ</span>
+            </button>
+            <button onclick="switchTab('grammar')" class="flex flex-col items-center py-1 px-2 hover:text-rose-600">
+                <i class="fa-solid fa-book-bookmark text-base"></i>
+                <span>Ngữ Pháp</span>
+            </button>
+            <button onclick="switchTab('flashcards')" class="flex flex-col items-center py-1 px-2 hover:text-rose-600">
+                <i class="fa-solid fa-layer-group text-base"></i>
+                <span>Từ Vựng</span>
+            </button>
+            <button onclick="switchTab('practice')" class="flex flex-col items-center py-1 px-2 hover:text-rose-600">
+                <i class="fa-solid fa-pen-to-square text-base"></i>
+                <span>Đề Thi</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden bg-gradient-to-r from-rose-100/90 via-purple-100/70 to-pink-100/90">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-rose-300/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute right-40 -top-10 w-48 h-48 bg-purple-300/30 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-2xl">
+                    <span class="px-4 py-1.5 rounded-full bg-white/80 text-rose-600 text-xs font-bold tracking-wider uppercase inline-block mb-3 border border-rose-200 shadow-sm">
+                        ✨ Ôn Tập Hè 7 Lên 8 - THCS Phú Đô
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-gray-800 leading-tight mb-3">
+                        Chào Công Chúa Nhỏ! 👋<br>
+                        Sẵn Sàng Chinh Phục <span class="animated-gradient-text">10 Đề Tiếng Anh Hè</span> Chưa?
+                    </h1>
+                    <p class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        Hệ thống tự học thiết kế theo Prep.vn gồm 10 bộ đề thi (có phát âm, chấm điểm tự động và lời giải chi tiết), 12 chuyên đề ngữ pháp trọng tâm và sổ tay từ vựng 10 Unit.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('practice')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-lg shadow-rose-300 hover:shadow-xl hover:scale-105 transition flex items-center space-x-2">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Luyện Đề Thi Ngay</span>
+                        </button>
+                        <button onclick="switchTab('flashcards')" class="px-6 py-3 rounded-2xl bg-white text-rose-600 font-bold text-sm border border-rose-200 hover:bg-rose-50 transition flex items-center space-x-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Học Từ Vựng (Đề 1 - 10)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Stats / Overview -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center space-x-3 sm:space-x-4 border-l-4 border-rose-400">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-100 text-rose-500 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div>
+                        <div class="text-lg sm:text-2xl font-bold text-gray-800">10 Đề Thi</div>
+                        <div class="text-[11px] sm:text-xs text-gray-500">Thi chuẩn 45 phút</div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center space-x-3 sm:space-x-4 border-l-4 border-purple-400">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-100 text-purple-500 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fa-solid fa-spell-check"></i>
+                    </div>
+                    <div>
+                        <div class="text-lg sm:text-2xl font-bold text-gray-800">12 Chuyên Đề</div>
+                        <div class="text-[11px] sm:text-xs text-gray-500">Ngữ pháp cốt lõi</div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center space-x-3 sm:space-x-4 border-l-4 border-pink-400">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-pink-100 text-pink-500 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <div class="text-lg sm:text-2xl font-bold text-gray-800">200+ Từ Vựng</div>
+                        <div class="text-[11px] sm:text-xs text-gray-500">Phát âm giọng US</div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center space-x-3 sm:space-x-4 border-l-4 border-amber-400">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <div class="text-lg sm:text-2xl font-bold text-gray-800">100% Lời Giải</div>
+                        <div class="text-[11px] sm:text-xs text-gray-500">Phân tích chi tiết</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List of Tests Overview -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center space-x-2 font-cute">
+                        <span>Danh Sách 10 Đề Tự Luyện Hè</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 font-semibold">Cập Nhật Chuẩn</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="dashboard-exam-list">
+                    <!-- Dynamic rendering by JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 2: GRAMMAR HUB ==================== -->
+        <section id="tab-grammar" class="hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-purple-100/80 via-pink-100/60 to-rose-100/80">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-cute flex items-center space-x-2">
+                    <i class="fa-solid fa-book-open-reader text-purple-600"></i>
+                    <span>TỔNG HỢP 12 ĐIỂM NGỮ PHÁP TRỌNG TÂM (LỚP 7 LÊN 8)</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">Nắm chắc lý thuyết và mẹo làm bài để đạt điểm tối đa trắc nghiệm & tự luận.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="grammar-cards-container">
+                <!-- JS will inject 12 grammar points here -->
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+        <section id="tab-flashcards" class="hidden space-y-6">
+            <!-- Header for Flashcard Section -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 font-cute">🌸 Sổ Từ Vựng Thông Minh (Đề 01 - Đề 10)</h2>
+                    <p class="text-sm text-gray-500">Chạm vào thẻ để lật xem nghĩa tiếng Việt & ví dụ, bấm vào biểu tượng loa để nghe phát âm</p>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <label class="text-xs font-semibold text-gray-600 whitespace-nowrap">Chọn Đề:</label>
+                    <select id="flashcard-test-select" onchange="loadFlashcards(this.value)" class="px-4 py-2 rounded-xl bg-white border border-rose-200 text-sm font-semibold text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-400 shadow-sm">
+                        <!-- Options generated by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active Flashcard Arena -->
+            <div class="flex flex-col items-center justify-center py-6">
+                <!-- Card Container -->
+                <div class="w-full max-w-md h-80 perspective-1000 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard-inner" class="transform-style-3d relative w-full h-full rounded-3xl shadow-xl transition-all duration-500">
+                        
+                        <!-- Front Face -->
+                        <div class="backface-hidden absolute inset-0 glass-card bg-gradient-to-br from-white via-rose-50/50 to-pink-100/60 rounded-3xl border-2 border-rose-200 p-8 flex flex-col justify-between items-center text-center">
+                            <div class="w-full flex justify-between items-center text-xs font-bold text-rose-400">
+                                <span id="fc-category">TỪ VỰNG ANH 8</span>
+                                <button onclick="event.stopPropagation(); speakText(currentWord.word)" class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white transition flex items-center justify-center text-base shadow-sm" title="Phát âm">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+
+                            <div>
+                                <h3 id="fc-word" class="text-3xl font-extrabold text-gray-800 mb-2 font-cute">belong to</h3>
+                                <p id="fc-type" class="text-sm font-medium text-rose-500 bg-rose-100/80 px-3 py-1 rounded-full inline-block">(v)</p>
+                            </div>
+
+                            <p class="text-xs text-gray-400 font-medium">💡 Chạm vào thẻ để lật xem nghĩa</p>
+                        </div>
+
+                        <!-- Back Face -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 glass-card bg-gradient-to-br from-purple-600 via-pink-600 to-rose-500 text-white rounded-3xl p-8 flex flex-col justify-between items-center text-center shadow-2xl">
+                            <div class="w-full text-right text-xs text-rose-200 font-semibold">
+                                Đáp Án & Nghĩa
+                            </div>
+
+                            <div>
+                                <div class="text-xs text-rose-100 uppercase tracking-widest font-semibold mb-1">Nghĩa Tiếng Việt</div>
+                                <h3 id="fc-meaning" class="text-2xl font-bold mb-4 font-cute">Thuộc về</h3>
+                                <div id="fc-example" class="text-xs text-rose-100 italic bg-white/10 px-4 py-2.5 rounded-xl border border-white/20">
+                                    "These apples belong to him."
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-rose-200">Chạm để lật lại mặt trước</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="flex items-center space-x-6 mt-8">
+                    <button onclick="prevCard()" class="w-12 h-12 rounded-2xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-500 hover:text-white transition shadow-md flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span id="fc-counter" class="text-sm font-bold text-gray-600 bg-white px-4 py-2 rounded-full border border-rose-200 shadow-sm">
+                        1 / 20
+                    </span>
+                    <button onclick="nextCard()" class="w-12 h-12 rounded-2xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-500 hover:text-white transition shadow-md flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 4: PRACTICE (EXAM MODE) ==================== -->
+        <section id="tab-practice" class="hidden space-y-6">
+            
+            <!-- Exam Selector Header -->
+            <div id="exam-select-view" class="space-y-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 font-cute">📝 Chọn Đề Thi Tự Luyện Hè</h2>
+                    <p class="text-sm text-gray-500 mt-1">Lựa chọn đề bài để bắt đầu bấm giờ (45 phút) và làm bài chuẩn giao diện Prep.vn</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="exam-grid-container">
+                    <!-- Dynamic rendering by JS -->
+                </div>
+            </div>
+
+            <!-- Active Exam Arena (Prep interface style) -->
+            <div id="exam-active-view" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+                
+                <!-- Left: Question Stream (3 cols) -->
+                <div class="lg:col-span-3 space-y-6">
+                    
+                    <!-- Top Bar in Test -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-6 flex items-center justify-between sticky top-24 z-30 shadow-md">
+                        <div>
+                            <span id="active-test-title" class="font-bold text-gray-800 text-base sm:text-lg">ĐỀ TỰ LUYỆN SỐ 01</span>
+                            <span class="block text-xs text-rose-500 font-medium">THCS Phú Đô - Phiếu Bài Tập Hè 7 lên 8</span>
+                        </div>
+
+                        <!-- Timer Badge -->
+                        <div class="flex items-center space-x-2 bg-rose-50 px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600">
+                            <i class="fa-solid fa-stopwatch text-base sm:text-lg animate-pulse"></i>
+                            <span id="exam-timer" class="font-mono font-bold text-base sm:text-lg">45:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Questions Container -->
+                    <div id="questions-container" class="space-y-6">
+                        <!-- Questions rendered here dynamically -->
+                    </div>
+
+                    <!-- Submit Button Footer -->
+                    <div class="glass-card rounded-2xl p-6 flex items-center justify-between">
+                        <button onclick="confirmCancelExam()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-600 hover:bg-gray-100 text-sm font-semibold">
+                            Hủy Bài Làm
+                        </button>
+                        <button onclick="submitExam()" class="px-8 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-lg shadow-rose-200 hover:scale-105 transition flex items-center space-x-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Nộp Bài Thi</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Right: Question Palette & Navigation (1 col) -->
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl p-5 sticky top-24 space-y-4">
+                        <h3 class="font-bold text-gray-800 text-sm flex items-center justify-between border-b border-gray-200 pb-3">
+                            <span>Danh Sách Câu Hỏi</span>
+                            <span id="answered-count-badge" class="text-xs bg-rose-100 text-rose-600 px-2.5 py-0.5 rounded-full font-semibold">0/0</span>
+                        </h3>
+
+                        <!-- Grid Palette Buttons -->
+                        <div id="question-palette" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto pr-1">
+                            <!-- JS will generate buttons -->
+                        </div>
+
+                        <div class="pt-2 border-t border-gray-200 space-y-2 text-xs text-gray-500">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 rounded bg-gray-100 border border-gray-300"></div>
+                                <span>Chưa làm</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 rounded bg-rose-500 text-white"></div>
+                                <span>Trắc nghiệm đã chọn</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 rounded bg-purple-500 text-white"></div>
+                                <span>Tự luận đã điền</span>
+                            </div>
+                        </div>
+
+                        <button onclick="submitExam()" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition shadow-md">
+                            Nộp Bài Ngay
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Exam Result & Detailed Solutions View (Prep Solution Style) -->
+            <div id="exam-result-view" class="hidden space-y-8">
+                <!-- Result Score Summary Card -->
+                <div class="glass-card rounded-3xl p-8 text-center bg-gradient-to-b from-white via-rose-50/60 to-purple-50/60 relative overflow-hidden border-2 border-rose-200">
+                    <div class="inline-block p-4 rounded-full bg-rose-100 text-rose-500 text-3xl mb-3 shadow-inner">
+                        <i id="result-icon" class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-800 font-cute mb-1" id="result-title">Hoàn Thành Bài Thi!</h2>
+                    <p class="text-sm text-gray-500 mb-6" id="result-subtitle">Dưới đây là điểm số và chi tiết giải thích cho từng câu hỏi</p>
+
+                    <!-- Big Score Display -->
+                    <div class="flex justify-center items-center space-x-6 mb-6">
+                        <div class="text-center px-6 py-3 rounded-2xl bg-white border border-rose-200 shadow-sm">
+                            <div class="text-3xl font-extrabold text-rose-500" id="score-percentage">85%</div>
+                            <div class="text-xs text-gray-400 font-semibold uppercase">Tỷ Lệ Đúng</div>
+                        </div>
+                        <div class="text-center px-6 py-3 rounded-2xl bg-white border border-rose-200 shadow-sm">
+                            <div class="text-3xl font-extrabold text-purple-600" id="score-count">34 / 40</div>
+                            <div class="text-xs text-gray-400 font-semibold uppercase">Số Câu Đúng</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="retakeExam()" class="px-6 py-2.5 rounded-xl bg-white border border-rose-300 text-rose-600 font-bold text-sm hover:bg-rose-50 transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Làm Lại Bài Này
+                        </button>
+                        <button onclick="backToExamList()" class="px-6 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-sm shadow-md hover:bg-rose-600 transition">
+                            Chọn Đề Khác
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed Explanation List Header -->
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-gray-800 font-cute flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open-reader text-rose-500"></i>
+                        <span>Chi Tiết Lời Giải & Giải Thích Rõ Ràng</span>
+                    </h3>
+                </div>
+
+                <!-- Dynamic Solutions Container -->
+                <div id="solutions-container" class="space-y-6">
+                    <!-- Explanations rendered here -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Global Helper & Audio Synthesis Speech JS -->
+    <script>
+        // Text formatting helper: converts markdown **word** or <strong>word</strong> into styled highlights
+        function formatHighlightText(str) {
+            if (!str) return '';
+            let cleaned = str.replace(/<\/?strong>/g, '**');
+            return cleaned.replace(/\*\*(.*?)\*\*/g, '<span class="highlight-part">$1</span>');
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                // Clean markdown symbols before speaking
+                const cleanSpeechText = text.replace(/\*\*/g, '').replace(/<\/?strong>/g, '');
+                const utterance = new SpeechSynthesisUtterance(cleanSpeechText);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+    </script>
+
+    <!-- Data & Application Logic -->
+    <script>
+        // ================= GRAMMAR DATABASE (12 Core Points) =================
+        const GRAMMAR_DATABASE = [
+            {
+                id: 1,
+                title: "1. Thì Hiện Tại Đơn vs. Hiện Tại Tiếp Diễn",
+                tag: "Thì Động Từ",
+                rule: "<b>Hiện tại đơn:</b> S + V(s/es) (thói quen, sự thật hiển nhiên: <i>every day, usually, often</i>).<br><b>Hiện tại tiếp diễn:</b> S + am/is/are + V-ing (đang xảy ra: <i>now, at the moment, at present</i>).",
+                example: "• We <b>usually go</b> to school by bike.<br>• My classmates <b>are playing</b> football at the moment.",
+                tip: "Gặp <i>now, at the moment</i> chọn V-ing; gặp <i>usually, every day</i> chia V(s/es) theo chủ ngữ."
+            },
+            {
+                id: 2,
+                title: "2. Thì Tương Lai Đơn (will / won't)",
+                tag: "Thì Tương Lai",
+                rule: "S + will / won't + V(nguyên thể). Dùng để dự đoán, hứa hẹn, hoặc quyết định tức thì.",
+                example: "• In the future we <b>won't drive</b> normal cars any more.<br>• She <b>is arriving</b> in half an hour (kế hoạch gần dùng HTTD).",
+                tip: "Nhận biết: <i>in the future, tomorrow, in 2070</i>. Sau 'will' luôn là động từ nguyên thể!"
+            },
+            {
+                id: 3,
+                title: "3. Động Từ Khuyết Thiếu: should / shouldn't",
+                tag: "Lời Khuyên",
+                rule: "<b>Should / Shouldn't + V(nguyên thể)</b>: Dùng để đưa ra lời khuyên nên / không nên làm gì.<br>Cấu trúc biến đổi: <b>It is a good idea to V → You should V</b>.",
+                example: "• It is a good idea to join this English course. → <b>You should join</b> this English course.",
+                tip: "Sau should / shouldn't KHÔNG dùng 'to', giữ nguyên động từ!"
+            },
+            {
+                id: 4,
+                title: "4. Mạo Từ: a / an / the",
+                tag: "Mạo Từ",
+                rule: "<b>a/an</b>: Dùng cho danh từ đếm được số ít lần đầu nhắc tới (<i>an</i> trước âm nguyên âm: a, e, i, o, u như <i>an area, an airport</i>).<br><b>the</b>: Nhắc lại lần 2 hoặc vật duy nhất / xác định.",
+                example: "• We went out for <b>a</b> meal. <b>The</b> restaurant we went was excellent.",
+                tip: "Nếu danh từ bắt đầu bằng nguyên âm (A, E, I, O, U) -> chọn <b>an</b>."
+            },
+            {
+                id: 5,
+                title: "5. Đại Từ Sở Hữu (Possessive Pronouns)",
+                tag: "Đại Từ",
+                rule: "<b>Tính từ sở hữu + N = Đại từ sở hữu</b> (đứng độc lập, không cần N theo sau).<br>my bike → <b>mine</b> | your book → <b>yours</b> | his shoes → <b>his</b> | her scooter → <b>hers</b> | our house → <b>ours</b> | their album → <b>theirs</b>",
+                example: "• Her shoes are red. His <b>are</b> black. (His = His shoes)<br>• Their TV is new. Mine <b>is</b> old. (Mine = My TV)",
+                tip: "Khi phía sau KHÔNG có danh từ, chọn Đại từ sở hữu có đuôi '-s' (trừ mine & his)."
+            },
+            {
+                id: 6,
+                title: "6. Liên Từ Tương Phản: Although / However / Despite",
+                tag: "Liên Từ",
+                rule: "• <b>Although / Though + S + V, S + V</b> (mệnh đề).<br>• <b>S + V. However, S + V</b> (đứng sau dấu chấm, trước dấu phẩy).<br>• <b>Despite / In spite of + N / V-ing</b>.",
+                example: "• <b>Although</b> technology is easy to use, many people have difficulty...<br>• The film had a silly plot. <b>However</b>, many people enjoyed it.",
+                tip: "Thấy có dấu phẩy đi kèm sau từ đầu câu -> chọn <i>However</i>. Thấy S+V không dấu -> chọn <i>Although</i>."
+            },
+            {
+                id: 7,
+                title: "7. Cấu Trúc Khoảng Cách & Thời Gian (How far / How long)",
+                tag: "Hỏi Đáp",
+                rule: "• <b>How far is it from A to B?</b> = What is the distance from A to B?<br>• <b>It takes/took sb + time + to V</b> ⇄ <b>Sb spend/spent + time + V-ing</b>",
+                example: "• It took him 20 minutes to wash the dishes. = He spent 20 minutes washing the dishes.",
+                tip: "Chuyển đổi giữa <i>take + to V</i> và <i>spend + V-ing</i> là câu hỏi ăn điểm 100% xuất hiện!"
+            },
+            {
+                id: 8,
+                title: "8. So Sánh: as...as (Ngang bằng) & like (Giống như)",
+                tag: "Cấu Trúc So Sánh",
+                rule: "• <b>S + V + as + adj + as + N/S</b> (so sánh bằng / không bằng).<br>• <b>S + be + like + N</b> (so sánh giống như một hình ảnh/vật).",
+                example: "• Classical music is <b>not as exciting as</b> pop.<br>• My uncle's house is <b>like a museum</b>.",
+                tip: "Sau 'as' cần tính từ + 'as'. Sau 'like' đi trực tiếp với Danh từ."
+            },
+            {
+                id: 9,
+                title: "9. Câu Bị Động Cơ Bản (Passive Voice)",
+                tag: "Bị Động",
+                rule: "<b>S + be + V3/ed (+ by O)</b>: Dùng khi chủ ngữ chịu tác động của hành động chứ không tự thực hiện.",
+                example: "• Films <b>are directed</b> by talented directors.<br>• Football <b>is played</b> all over the world.",
+                tip: "Nhận biết vật ở đầu câu (như films, books, cars) -> chọn dạng <i>be + V3/ed</i>."
+            },
+            {
+                id: 10,
+                title: "10. Cụm Động Từ Thường Gặp (Phrasal Verbs)",
+                tag: "Từ Vựng Trọng Tâm",
+                rule: "• <b>take up</b>: bắt đầu (sở thích)<br>• <b>switch on/off</b>: bật/tắt<br>• <b>go on to V</b>: tiếp tục làm gì<br>• <b>take place</b>: diễn ra (lễ hội)<br>• <b>walk across</b>: băng qua đường",
+                example: "• Alice decided to <b>take up</b> yoga class.<br>• The festival <b>takes place</b> every August.",
+                tip: "Ghi nhớ nghĩa các phrasal verb đi kèm giới từ để điền từ đoạn văn chính xác."
+            },
+            {
+                id: 11,
+                title: "11. Nguồn Năng Lượng: Renewable vs. Non-renewable",
+                tag: "Chủ Đề Năng Lượng",
+                rule: "• <b>renewable</b> (tái tạo được): solar, wind, hydro/water energy (không bao giờ cạn kiệt).<br>• <b>non-renewable</b> (không tái tạo): coal, oil, natural gas / fossil fuels (có hạn, cạn kiệt).",
+                example: "• Solar energy is renewable, clean and safe.",
+                tip: "Cặp từ trái nghĩa xuất hiện dày đặc ở Đề 2, 6, 7, 8, 10!"
+            },
+            {
+                id: 12,
+                title: "12. Tính Từ Đuôi -ing / -ed Miêu Tả Cảm Xúc",
+                tag: "Tính Từ",
+                rule: "• <b>-ing</b>: miêu tả tính chất vật/sự việc (<i>a frightening film, a gripping story</i>).<br>• <b>-ed</b>: miêu tả cảm xúc con người (<i>I felt terrified, she was bored</i>).",
+                example: "• I have never felt as <b>terrified</b> as I did when I watched that horror film.",
+                tip: "Chủ ngữ là Người -> dùng <b>-ed</b>. Chủ ngữ là Vật/Phim/Tin tức -> dùng <b>-ing</b>."
+            }
+        ];
+
+
+        // ================= FULL 10 EXAMS & VOCABULARY DATABASE =================
+        const EXAM_DATABASE = [
+            {
+                id: 1,
+                title: "ĐỀ TỰ LUYỆN SỐ 01",
+                subtitle: "Sở Thích, Năng Lượng & Môi Trường - Đề 1",
+                vocabulary: [
+                    { word: "belong to", type: "(v)", meaning: "thuộc về", example: "These apples belong to him." },
+                    { word: "benefit", type: "(n)", meaning: "lợi ích", example: "Green energy brings many benefits." },
+                    { word: "bug", type: "(n)", meaning: "con bọ", example: "He likes studying bugs in the garden." },
+                    { word: "cardboard", type: "(n)", meaning: "bìa các tông", example: "We made a dollhouse out of cardboard." },
+                    { word: "dollhouse", type: "(n)", meaning: "nhà búp bê", example: "She is building a dollhouse." },
+                    { word: "gardening", type: "(n)", meaning: "làm vườn", example: "My grandmother loves gardening." },
+                    { word: "glue", type: "(n)", meaning: "keo dán / hồ", example: "Use glue to fix the paper." },
+                    { word: "horse riding", type: "(n)", meaning: "cưỡi ngựa", example: "Horse riding is an exciting hobby." },
+                    { word: "insect", type: "(n)", meaning: "côn trùng", example: "Insects play an important role in nature." },
+                    { word: "interested in", type: "(adj)", meaning: "thích / quan tâm đến", example: "Lan is interested in animated films." },
+                    { word: "jogging", type: "(n)", meaning: "đi/chạy bộ thư giãn", example: "He goes jogging every morning." },
+                    { word: "making models", type: "(n)", meaning: "làm mô hình", example: "My brother likes making models of cars." },
+                    { word: "maturity", type: "(n)", meaning: "sự trưởng thành", example: "Doing volunteer work helps young people grow in maturity." },
+                    { word: "patient", type: "(adj)", meaning: "kiên nhẫn", example: "A teacher needs to be patient." },
+                    { word: "popular", type: "(adj)", meaning: "được nhiều người ưa thích", example: "Pop music is very popular." },
+                    { word: "responsibility", type: "(n)", meaning: "sự chịu trách nhiệm", example: "Taking care of pets teaches children responsibility." },
+                    { word: "set", type: "(v)", meaning: "(mặt trời) lặn", example: "The sun sets in the West." },
+                    { word: "stress", type: "(n)", meaning: "sự căng thẳng", example: "Music helps reduce stress after work." },
+                    { word: "take on", type: "(v)", meaning: "nhận thêm (trách nhiệm)", example: "She took on extra tasks." },
+                    { word: "unusual", type: "(adj)", meaning: "khác thường, độc đáo", example: "He has an unusual hobby." },
+                    { word: "valuable", type: "(adj)", meaning: "quý giá", example: "Health is a valuable asset." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: Choose the word whose underlined part differs: A. y**ea**r / B. w**ea**r / C. app**ea**r / D. h**ea**r", options: ["A. y**ea**r", "B. w**ea**r", "C. app**ea**r", "D. h**ea**r"], correct: 1, explain: "Phần gạch chân 'ear' trong 'wear' phát âm là /eə/, các từ còn lại phát âm là /ɪə/." },
+                    { id: 2, type: "mc", question: "Pronunciation (-ed): A. paint**ed** / B. park**ed** / C. watch**ed** / D. stopp**ed**", options: ["A. paint**ed**", "B. park**ed**", "C. watch**ed**", "D. stopp**ed**"], correct: 0, explain: "'painted' đuôi 't' nên -ed phát âm là /ɪd/. Các từ còn lại phát âm /t/." },
+                    { id: 3, type: "mc", question: "Stress: A. turkey / B. boring / C. nursing / D. donate", options: ["A. turkey", "B. boring", "C. nursing", "D. donate"], correct: 3, explain: "'donate' nhấn trọng âm 2 (/dəʊˈneɪt/), các từ khác nhấn âm 1." },
+                    { id: 4, type: "mc", question: "Stress: A. expensive / B. energy / C. beautiful / D. charity", options: ["A. expensive", "B. energy", "C. beautiful", "D. charity"], correct: 0, explain: "'expensive' nhấn âm 2, các từ còn lại nhấn âm 1." },
+                    { id: 5, type: "mc", question: "Now we ______ for a cheap, clean and efficient energy source.", options: ["A. look", "B. are looking", "C. looks", "D. is looking"], correct: 1, explain: "Dấu hiệu 'Now' + Chủ ngữ 'We' -> dùng Thì Hiện tại tiếp diễn: 'are looking'." },
+                    { id: 6, type: "mc", question: "Because vehicles using fossil fuels cause pollution, scientists want to find a cheaper and ________ replacement.", options: ["A. inconvenient", "B. dangerous", "C. polluted", "D. eco-friendly"], correct: 3, explain: "Thay thế cho nguồn năng lượng gây ô nhiễm là nguồn năng lượng thân thiện với môi trường ('eco-friendly')." },
+                    { id: 7, type: "mc", question: "How far ______ from your house to your school?", options: ["A. it is", "B. they are", "C. is it", "D. are they"], correct: 2, explain: "Cấu trúc hỏi khoảng cách: How far + is it + from A to B?" },
+                    { id: 8, type: "mc", question: "She’s always tired. She ____ go to bed late every night.", options: ["A. wouldn’t", "B. shouldn’t", "C. mightn’t", "D. couldn’t"], correct: 1, explain: "Lời khuyên: She shouldn't go to bed late (Cô ấy không nên đi ngủ muộn)." },
+                    { id: 9, type: "mc", question: "_____ it rained, they went to Hoan Kiem Lake to watch the fireworks display.", options: ["A. However", "B. If", "C. Although", "D. As"], correct: 2, explain: "Mệnh đề chỉ sự nhượng bộ: Although + S + V (Mặc dù trời mưa...)." },
+                    { id: 10, type: "mc", question: "Singapore is famous for its ____ and green trees.", options: ["A. cleanliness", "B. cleanly", "C. cleaning", "D. clean"], correct: 0, explain: "Sau tính từ sở hữu 'its' cần Danh từ -> 'cleanliness' (sự sạch sẽ)." },
+                    { id: 11, type: "mc", question: "New Zealand ____ lovers of nature and fans of dangerous sports.", options: ["A. attracts", "B. keeps", "C. calls", "D. asks"], correct: 0, explain: "'attracts' = thu hút (Thu hút những người yêu thiên nhiên)." },
+                    { id: 12, type: "mc", question: "'Recycling will help us protect our environment, won’t it?' – ' _____'", options: ["A. I couldn’t agree with you more.", "B. I’m afraid not.", "C. You are welcome.", "D. Our environment is quite better"], correct: 0, explain: "'I couldn’t agree with you more' thể hiện sự hoàn toàn đồng ý." },
+                    { id: 23, type: "mc", question: "Sign Reading: 'STAFF PARKING ONLY'", options: ["A. Anyone can park here.", "B. Only employees are allowed to park here.", "C. Parking sites are not working.", "D. The parking area is open to all people."], correct: 1, explain: "'Staff parking only' = Chỉ dành riêng cho nhân viên đỗ xe." },
+                    { id: 24, type: "mc", question: "Notice Reading: 'Seavista Restaurant - Opening this weekend. Free food for children.'", options: ["A. The restaurant is old.", "B. The restaurant has great food.", "C. Guests don’t have to pay for children’s meals.", "D. The restaurant is only open at the weekend."], correct: 2, explain: "'Free food for children' = Đồ ăn miễn phí cho trẻ em." },
+                    { id: 31, type: "text", question: "Rewrite: These apples belong to him. -> These apples are ______.", answer: "his", explain: "Thuộc về anh ấy -> Của anh ấy (đại từ sở hữu 'his')." },
+                    { id: 32, type: "text", question: "Rewrite: Technology is easy to use. However, many people have difficulty in using it. -> Although ______", answer: "technology is easy to use, many people have difficulty in using it.", explain: "Cấu trúc: Although + Mệnh đề 1, Mệnh đề 2 (bỏ 'However')." },
+                    { id: 33, type: "text", question: "Rewrite: What is the distance from Hanoi to Cao Bang? -> How far ______?", answer: "is it from Hanoi to Cao Bang", explain: "Cấu trúc: How far + is it from A to B?" },
+                    { id: 34, type: "text", question: "Rewrite: It is a good idea to join this English course. -> You should ______.", answer: "join this English course", explain: "It is a good idea to V = You should + V." },
+                    { id: 35, type: "text", question: "Rewrite: They spent three hours repairing my broken washing machine. -> It took ______.", answer: "them three hours to repair my broken washing machine.", explain: "S + spend + time + Ving = It took + O + time + to V." }
+                ]
+            },
+            {
+                id: 2,
+                title: "ĐỀ TỰ LUYỆN SỐ 02",
+                subtitle: "Sức Khỏe, Lối Sống & Ăn Uống Lành Mạnh - Đề 2",
+                vocabulary: [
+                    { word: "acne", type: "(n)", meaning: "mụn trứng cá", example: "Acne causes problems for teenagers." },
+                    { word: "affect", type: "(v)", meaning: "tác động, ảnh hưởng đến", example: "Diet affects your skin." },
+                    { word: "avoid", type: "(v)", meaning: "tránh", example: "We should avoid sweet drinks." },
+                    { word: "chapped", type: "(adj)", meaning: "bị nứt nẻ, hiện tượng nứt nẻ (da)", example: "My lips are chapped in winter." },
+                    { word: "dim", type: "(adj)", meaning: "lờ mờ, không đủ sáng", example: "Don't read in dim light." },
+                    { word: "disease", type: "(n)", meaning: "bệnh tật", example: "Exercise helps prevent disease." },
+                    { word: "eye drops", type: "(n)", meaning: "thuốc nhỏ mắt", example: "Use eye drops if your eyes feel tired." },
+                    { word: "fat", type: "(n)", meaning: "mỡ, chất béo", example: "Avoid eating too much animal fat." },
+                    { word: "fit", type: "(adj)", meaning: "gọn gàng, cân đối", example: "Doing exercise keeps you fit." },
+                    { word: "health", type: "(n)", meaning: "sức khỏe", example: "Health is the most important thing." },
+                    { word: "healthy", type: "(adj)", meaning: "khỏe mạnh, lành mạnh", example: "Eat healthy food every day." },
+                    { word: "indoors", type: "(adv)", meaning: "trong nhà", example: "Children played indoors on rainy days." },
+                    { word: "lip balm", type: "(n)", meaning: "kem/son bôi môi chống nứt nẻ", example: "Use lip balm for dry lips." },
+                    { word: "pimple", type: "(n)", meaning: "mụn nhọt", example: "I have a pimple on my nose." },
+                    { word: "pop", type: "(v)", meaning: "nặn (mụn)", example: "Never pop your pimples with unwashed hands." },
+                    { word: "protein", type: "(n)", meaning: "chất đạm", example: "Tofu and eggs contain a lot of protein." },
+                    { word: "skin condition", type: "(n)", meaning: "tình trạng da", example: "Drink water to improve your skin condition." },
+                    { word: "soybean", type: "(n)", meaning: "đậu nành", example: "Soybean is used to make tofu and soy milk." },
+                    { word: "sunburn", type: "(n)", meaning: "sự cháy nắng", example: "Wear a hat to avoid sunburn." },
+                    { word: "tofu", type: "(n)", meaning: "đậu phụ", example: "Tofu is popular in Asian cooking." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: Choose the word whose underlined part differs: A. tr**a**nsport / B. p**a**ssenger / C. **a**void / D. tr**a**ffic", options: ["A. tr**a**nsport", "B. p**a**ssenger", "C. **a**void", "D. tr**a**ffic"], correct: 2, explain: "'avoid' gạch chân 'a' phát âm /ə/, các từ còn lại phát âm /æ/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. **are** / B. squ**are** / C. c**are** / D. sh**are**", options: ["A. **are**", "B. squ**are**", "C. c**are**", "D. sh**are**"], correct: 0, explain: "'are' phát âm /ɑː/, các từ còn lại phát âm /eə/." },
+                    { id: 3, type: "mc", question: "Stress: A. handlebars / B. tricycle / C. lemonade / D. appliance", options: ["A. handlebars", "B. tricycle", "C. lemonade", "D. appliance"], correct: 2, explain: "'lemonade' nhấn âm 3, các từ còn lại nhấn âm 1 hoặc 2." },
+                    { id: 4, type: "mc", question: "Stress: A. patient / B. active / C. hydro / D. produce", options: ["A. patient", "B. active", "C. hydro", "D. produce"], correct: 3, explain: "Động từ 'produce' nhấn trọng âm 2." },
+                    { id: 5, type: "mc", question: "If Thomas is late for the bus, he will _____ a taxi to go to the train station.", options: ["A. take", "B. ride", "C. stop", "D. have"], correct: 0, explain: "Cụm từ cố định: 'take a taxi' (bắt xe taxi)." },
+                    { id: 6, type: "mc", question: "_____ Henry have a TV in his room? – No, ____.", options: ["A. Does – he does", "B. Is – he isn’t", "C. Does – he doesn’t", "D. Do - he doesn’t"], correct: 2, explain: "Thì Hiện tại đơn với 'Henry' (số ít) dùng trợ động từ Does -> Trả lời 'No, he doesn't'." },
+                    { id: 7, type: "mc", question: "Alice decided to take ____ yoga class 5 years ago.", options: ["A. up", "B. in", "C. out", "D. on"], correct: 0, explain: "'take up + yoga/sport' nghĩa là bắt đầu tập luyện một môn thể thao/sở thích." },
+                    { id: 8, type: "mc", question: "There isn’t ____ airport near where we live.", options: ["A. the", "B. x", "C. an", "D. a"], correct: 2, explain: "'airport' bắt đầu bằng nguyên âm 'a' nên dùng mạo từ 'an'." },
+                    { id: 9, type: "mc", question: "These bikes aren’t ____. They are _____.", options: ["A. us/ theirs", "B. ours/ theirs", "C. our/ their", "D. our/ theirs"], correct: 1, explain: "Cả 2 vị trí đều đứng độc lập không có N đi sau -> dùng đại từ sở hữu: 'ours' và 'theirs'." },
+                    { id: 10, type: "mc", question: "We should _________ the street at the zebra crossing.", options: ["A. walk", "B. walk on", "C. walk through", "D. walk across"], correct: 3, explain: "'walk across the street' = sang đường/băng qua đường." },
+                    { id: 23, type: "mc", question: "Notice Reading: 'CGV CINEMA - Free parking for customers (Monday – Saturday)'", options: ["A. Parking is free for everyone every day.", "B. Free parking is available for customers from Monday to Saturday.", "C. Free parking is only available on Sundays.", "D. Free parking is available for customers every day."], correct: 1, explain: "Miễn phí gửi xe cho khách từ Thứ 2 đến Thứ 7." },
+                    { id: 24, type: "mc", question: "Sign Reading: 'CHILDREN'S PLAY AREA - NO DOGS ALLOWED'", options: ["A. Dogs are not safe for children in this play area.", "B. Dogs cannot be taken into this place as it is a children’s play area.", "C. Don’t let your children play here because of the dogs.", "D. Dogs are not allowed to play with children in this area."], correct: 1, explain: "Khu vực chơi của trẻ em - cấm dắt chó vào." },
+                    { id: 31, type: "text", question: "Rewrite: My mother's favourite food is not the same as my favourite food. (DIFFERENT) -> My mother's favourite food is ______.", answer: "different from my favourite food.", explain: "Cấu trúc: be not the same as = be different from." },
+                    { id: 32, type: "text", question: "Rewrite: I don't like collecting dolls. (INTERESTED) -> I am not ______.", answer: "interested in collecting dolls.", explain: "Cấu trúc: be interested in + Ving." },
+                    { id: 33, type: "text", question: "Rewrite: Lan walks to school every day. (FOOT) -> Lan goes ______.", answer: "to school on foot every day.", explain: "walk to school = go to school on foot." }
+                ]
+            },
+            {
+                id: 3,
+                title: "ĐỀ TỰ LUYỆN SỐ 03",
+                subtitle: "Hoạt Động Cộng Đồng & Phục Vụ Xã Hội - Đề 3",
+                vocabulary: [
+                    { word: "board game", type: "(n)", meaning: "trò chơi trên bàn cờ", example: "Playing board games with friends is fun." },
+                    { word: "clean-up activity", type: "(n)", meaning: "hoạt động dọn rửa / làm sạch", example: "Students joined a beach clean-up activity." },
+                    { word: "collect", type: "(v)", meaning: "thu thập, sưu tầm", example: "They collect warm clothes for poor pupils." },
+                    { word: "community", type: "(n)", meaning: "cộng đồng", example: "We work together for a better community." },
+                    { word: "community service", type: "(n)", meaning: "dịch vụ cộng đồng", example: "Doing community service teaches life skills." },
+                    { word: "develop", type: "(v)", meaning: "phát triển", example: "Volunteering helps develop teamwork skills." },
+                    { word: "donate", type: "(v)", meaning: "cho, tặng, quyên góp", example: "They donate blood every year." },
+                    { word: "elderly", type: "(adj)", meaning: "lớn tuổi, cao tuổi", example: "We respect and help elderly people." },
+                    { word: "exchange", type: "(v)", meaning: "trao đổi", example: "Students exchange used books for plants." },
+                    { word: "flooded", type: "(adj)", meaning: "bị lũ lụt", example: "They sent food to flooded areas." },
+                    { word: "homeless", type: "(adj)", meaning: "vô gia cư", example: "The shelter provides meals for homeless people." },
+                    { word: "mountainous", type: "(adj)", meaning: "vùng núi", example: "Life in mountainous areas can be difficult." },
+                    { word: "nursing home", type: "(n)", meaning: "viện dưỡng lão", example: "We visited a local nursing home." },
+                    { word: "orphanage", type: "(n)", meaning: "trại trẻ mồ côi", example: "They planted flowers at the orphanage." },
+                    { word: "plant", type: "(v)", meaning: "trồng cây", example: "Volunteers plant trees along the river." },
+                    { word: "proud", type: "(adj)", meaning: "tự hào", example: "She is proud of her voluntary work." },
+                    { word: "provide", type: "(v)", meaning: "cung cấp", example: "They provide free education for poor kids." },
+                    { word: "rural area", type: "(n)", meaning: "vùng nông thôn", example: "They built a new bridge in a rural area." },
+                    { word: "skill", type: "(n)", meaning: "kĩ năng", example: "Cooking is an essential life skill." },
+                    { word: "tutor", type: "(v)", meaning: "phụ đạo, dạy kèm", example: "Lan tutors primary pupils on weekends." },
+                    { word: "volunteer", type: "(v, n)", meaning: "tình nguyện, người tình nguyện", example: "Many teenagers volunteer during summer." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. ob**ey** / B. surv**ey** / C. k**ey** / D. gr**ey**", options: ["A. ob**ey**", "B. surv**ey**", "C. k**ey**", "D. gr**ey**"], correct: 2, explain: "'key' phát âm /kiː/, các từ đuôi -ey khác phát âm là /eɪ/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. dec**a**de / B. l**a**nguage / C. st**a**tion / D. **a**ncient", options: ["A. dec**a**de", "B. l**a**nguage", "C. st**a**tion", "D. **a**ncient"], correct: 1, explain: "'language' phát âm /æ/, các từ gạch chân khác phát âm /eɪ/." },
+                    { id: 3, type: "mc", question: "Stress: A. dangerous / B. polluting / C. travelling / D. government", options: ["A. dangerous", "B. polluting", "C. travelling", "D. government"], correct: 1, explain: "'polluting' nhấn trọng âm 2, các từ khác nhấn âm 1." },
+                    { id: 4, type: "mc", question: "Stress: A. costume / B. parade / C. country / D. moving", options: ["A. costume", "B. parade", "C. country", "D. moving"], correct: 1, explain: "'parade' nhấn âm 2, các từ còn lại nhấn âm 1." },
+                    { id: 5, type: "mc", question: "A solo wheel runs ______ electricity, so it is safe for the environment.", options: ["A. out", "B. in", "C. on", "D. by"], correct: 2, explain: "Cụm từ 'run on electricity' (chạy bằng điện)." },
+                    { id: 6, type: "mc", question: "_____ turbines transform kinetic energy of air currents into electrical energy.", options: ["A. Hydro", "B. Solar", "C. Water", "D. Wind"], correct: 3, explain: "Tua-bin gió dùng 'Wind turbines'." },
+                    { id: 7, type: "mc", question: "_____ is it from your house to the nearest bus stop? – 'About 50 meters.'", options: ["A. How far", "B. How long", "C. How often", "D. How much"], correct: 0, explain: "Hỏi khoảng cách dùng 'How far'." },
+                    { id: 8, type: "mc", question: "There is _____ area on Planet Mars which NASA has named Glasgow.", options: ["A. a", "B. an", "C. the", "D. x"], correct: 1, explain: "'area' bắt đầu bằng nguyên âm 'a' nên chọn mạo từ 'an'." },
+                    { id: 9, type: "mc", question: "At present, my city ____ station for skyTrans.", options: ["A. is building", "B. will build", "C. build", "D. built"], correct: 0, explain: "Dấu hiệu 'At present' -> dùng Thì Hiện tại tiếp diễn 'is building'." },
+                    { id: 10, type: "mc", question: "'What is the symbol of London?' - '_______'", options: ["A. I think it’s the double-decker bus.", "B. People in London are friendly.", "C. The weather in it is wet.", "D. London is beautiful."], correct: 0, explain: "Biểu tượng của London là xe buýt 2 tầng (double-decker bus)." },
+                    { id: 23, type: "mc", question: "Notice Reading: 'NOTICE - RING BELL FOR SERVICE'", options: ["A. You must ring the bell to ask for help.", "B. The bell rings when you go out.", "C. The bell rings when you come in.", "D. You should not ring the bell."], correct: 0, explain: "'Ring bell for service' = Bấm chuông nếu cần gọi giúp đỡ/phục vụ." },
+                    { id: 24, type: "mc", question: "Notice Reading: 'NOTICE - NO FOOD OR DRINK IN THIS AREA'", options: ["A. You are allowed to eat and drink here.", "B. Eating and drinking are not allowed.", "C. You can bring only drinks.", "D. You can eat here."], correct: 1, explain: "Cấm ăn uống trong khu vực này." },
+                    { id: 31, type: "text", question: "Rewrite: What is the distance from Nga’s house to the city library? -> How far ______?", answer: "is it from Nga's house to the city library", explain: "Cấu trúc: How far + is it from A to B?" }
+                ]
+            },
+            {
+                id: 4,
+                title: "ĐỀ TỰ LUYỆN SỐ 04",
+                subtitle: "Nghệ Thuật, Âm Nhạc & Múa Rối Nước - Đề 4",
+                vocabulary: [
+                    { word: "anthem", type: "(n)", meaning: "bài quốc ca", example: "Tien Quan Ca is the national anthem of Viet Nam." },
+                    { word: "character", type: "(n)", meaning: "nhân vật trong phim/sách", example: "Harry Potter is a famous book character." },
+                    { word: "compose", type: "(v)", meaning: "soạn, biên soạn nhạc", example: "Trinh Cong Son composed many famous songs." },
+                    { word: "composer", type: "(n)", meaning: "nhà soạn nhạc, nhạc sĩ", example: "Mozart was a great classical composer." },
+                    { word: "concert", type: "(n)", meaning: "buổi hoà nhạc", example: "We bought tickets for the pop concert." },
+                    { word: "control", type: "(v)", meaning: "điều khiển", example: "Puppeteers control puppets using bamboo rods." },
+                    { word: "country music", type: "(n)", meaning: "nhạc đồng quê", example: "Country music is very popular in America." },
+                    { word: "exhibition", type: "(n)", meaning: "cuộc triển lãm", example: "They visited a photo exhibition yesterday." },
+                    { word: "folk music", type: "(n)", meaning: "nhạc dân gian, truyền thống", example: "Quan Ho is a famous Vietnamese folk music genre." },
+                    { word: "gallery", type: "(n)", meaning: "phòng triển lãm tranh", example: "The art gallery displays beautiful paintings." },
+                    { word: "musical instrument", type: "(n)", meaning: "nhạc cụ", example: "The guitar is a popular musical instrument." },
+                    { word: "originate", type: "(v)", meaning: "bắt nguồn, xuất phát từ", example: "Water puppetry originated in northern Viet Nam." },
+                    { word: "perform", type: "(v)", meaning: "biểu diễn, trình diễn", example: "The choir will perform on stage tonight." },
+                    { word: "performance", type: "(n)", meaning: "tiết mục, sự biểu diễn", example: "Their dancing performance was amazing." },
+                    { word: "photography", type: "(n)", meaning: "ngành/nghệ thuật nhiếp ảnh", example: "He takes a photography course at college." },
+                    { word: "portrait", type: "(n)", meaning: "bức chân dung", example: "The artist painted a portrait of the king." },
+                    { word: "puppet", type: "(n)", meaning: "con rối", example: "Puppets are made of wood and bamboo." },
+                    { word: "sculpture", type: "(n)", meaning: "tác phẩm điêu khắc", example: "We saw ancient stone sculptures in the museum." },
+                    { word: "water puppetry", type: "(n)", meaning: "múa rối nước", example: "Water puppetry is a unique traditional art." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. p**a**vement / B. st**a**tion / C. **a**ble / D. **a**go", options: ["A. p**a**vement", "B. st**a**tion", "C. **a**ble", "D. **a**go"], correct: 3, explain: "'ago' gạch chân 'a' phát âm /ə/, các từ còn lại phát âm /eɪ/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. h**ea**t / B. t**ea**ch / C. m**ea**t / D. pl**ea**sant", options: ["A. h**ea**t", "B. t**ea**ch", "C. m**ea**t", "D. pl**ea**sant"], correct: 3, explain: "'pleasant' phát âm /e/, các từ khác phát âm /iː/." },
+                    { id: 3, type: "mc", question: "Stress: A. energy / B. recycle / C. expensive / D. polluting", options: ["A. energy", "B. recycle", "C. expensive", "D. polluting"], correct: 0, explain: "'energy' nhấn âm 1, các từ còn lại nhấn âm 2." },
+                    { id: 4, type: "mc", question: "Stress: A. station / B. balloon / C. candle / D. motor", options: ["A. station", "B. balloon", "C. candle", "D. motor"], correct: 1, explain: "'balloon' nhấn âm 2, các từ khác nhấn âm 1." },
+                    { id: 5, type: "mc", question: "Peter goes to school ____ foot everyday.", options: ["A. on", "B. by", "C. in", "D. over"], correct: 0, explain: "Cụm từ cố định: 'on foot' (đi bộ)." },
+                    { id: 6, type: "mc", question: "Nancy is on the way and she _____ in about half an hour.", options: ["A. arrives", "B. arrived", "C. is arriving", "D. will arrive"], correct: 2, explain: "Kế hoạch gần chắc chắn xảy ra dùng Thì Hiện tại tiếp diễn: 'is arriving'." },
+                    { id: 7, type: "mc", question: "The city has a ten-minute long _____ display on New Year’s Eve.", options: ["A. fireworks", "B. costumes", "C. feast", "D. parade"], correct: 0, explain: "Cụm từ 'fireworks display' (màn bắn pháo hoa)." },
+                    { id: 8, type: "mc", question: "I saw ____ accident this morning.", options: ["A. the", "B. x", "C. a", "D. an"], correct: 3, explain: "'accident' bắt đầu bằng nguyên âm 'a' -> dùng mạo từ 'an'." },
+                    { id: 31, type: "text", question: "Rewrite: I am the owner of that schoolbag. -> That schoolbag ______.", answer: "belongs to me.", explain: "Tôi là chủ sở hữu -> Cặp sách đó thuộc về tôi (belongs to me)." },
+                    { id: 32, type: "text", question: "Rewrite: I had an umbrella, but I got very wet in the rain. -> Although ______", answer: "I had an umbrella, I got very wet in the rain.", explain: "Cấu trúc: Although + Mệnh đề 1, Mệnh đề 2." }
+                ]
+            },
+            {
+                id: 5,
+                title: "ĐỀ TỰ LUYỆN SỐ 05",
+                subtitle: "Ẩm Thực & Món Ăn Truyền Thống - Đề 5",
+                vocabulary: [
+                    { word: "beef", type: "(n)", meaning: "thịt bò", example: "Beef noodle soup is very delicious." },
+                    { word: "butter", type: "(n)", meaning: "bơ", example: "Spread some butter on the bread." },
+                    { word: "dish", type: "(n)", meaning: "món ăn", example: "Pho is a traditional Vietnamese dish." },
+                    { word: "eel", type: "(n)", meaning: "con lươn", example: "Eel soup is a specialty of Nghe An." },
+                    { word: "flour", type: "(n)", meaning: "bột mì", example: "We need flour and eggs to make pancakes." },
+                    { word: "fried", type: "(adj)", meaning: "được chiên / rán", example: "I like fried rice with chicken." },
+                    { word: "green tea", type: "(n)", meaning: "chè xanh, trà xanh", example: "Green tea is good for health." },
+                    { word: "ingredient", type: "(n)", meaning: "thành phần nguyên liệu", example: "Fresh herbs are key ingredients." },
+                    { word: "juice", type: "(n)", meaning: "nước ép", example: "Orange juice contains vitamin C." },
+                    { word: "lemonade", type: "(n)", meaning: "nước chanh", example: "Lemonade is cool on hot days." },
+                    { word: "mineral water", type: "(n)", meaning: "nước khoáng", example: "Drink mineral water every day." },
+                    { word: "noodles", type: "(n)", meaning: "mì, bún, phở", example: "Vietnamese noodles are famous." },
+                    { word: "omelette", type: "(n)", meaning: "trứng tráng / cuộn", example: "He cooked an omelette for breakfast." },
+                    { word: "onion", type: "(n)", meaning: "củ hành", example: "Chop the onions finely." },
+                    { word: "pancake", type: "(n)", meaning: "bánh kếp", example: "She made warm pancakes with honey." },
+                    { word: "pepper", type: "(n)", meaning: "hạt tiêu", example: "Add a pinch of black pepper." },
+                    { word: "pork", type: "(n)", meaning: "thịt lợn", example: "Pork is commonly used in cooking." },
+                    { word: "recipe", type: "(n)", meaning: "công thức làm món ăn", example: "Follow this recipe to make a cake." },
+                    { word: "roast", type: "(adj)", meaning: "(được) quay, nướng", example: "They served roast chicken." },
+                    { word: "sauce", type: "(n)", meaning: "nước chấm, nước xốt", example: "Fish sauce is popular in Viet Nam." },
+                    { word: "spring roll", type: "(n)", meaning: "nem rán, chả giò", example: "Spring rolls are crispy and tasty." },
+                    { word: "tablespoon", type: "(n)", meaning: "thìa / muỗng xúp", example: "Add one tablespoon of sugar." },
+                    { word: "teaspoon", type: "(n)", meaning: "thìa nhỏ quấy trà", example: "Add half a teaspoon of salt." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. l**i**ne / B. motorb**i**ke / C. s**i**gnal / D. f**i**ne", options: ["A. l**i**ne", "B. motorb**i**ke", "C. s**i**gnal", "D. f**i**ne"], correct: 2, explain: "'signal' gạch chân 'i' phát âm /ɪ/, các từ còn lại phát âm /aɪ/." },
+                    { id: 2, type: "mc", question: "Pronunciation (-ed): A. play**ed** / B. miss**ed** / C. arriv**ed** / D. remember**ed**", options: ["A. play**ed**", "B. miss**ed**", "C. arriv**ed**", "D. remember**ed**"], correct: 1, explain: "'missed' gạch chân '-ed' phát âm /t/, các từ còn lại phát âm /d/." },
+                    { id: 3, type: "mc", question: "Stress: A. busy / B. noisy / C. polite / D. happy", options: ["A. busy", "B. noisy", "C. polite", "D. happy"], correct: 2, explain: "'polite' nhấn âm 2, các tính từ khác nhấn âm 1." },
+                    { id: 4, type: "mc", question: "Stress: A. popular / B. performance / C. confusing / D. consumption", options: ["A. popular", "B. performance", "C. confusing", "D. consumption"], correct: 0, explain: "'popular' nhấn âm 1, các từ khác nhấn âm 2." },
+                    { id: 5, type: "mc", question: "There are ___________ bars of chocolate in my basket.", options: ["A. much", "B. many", "C. little", "D. any"], correct: 1, explain: "'bars' là danh từ đếm được số nhiều -> chọn 'many'." },
+                    { id: 6, type: "mc", question: "They looked at our pictures, but they didn’t show us _____.", options: ["A. theirs", "B. their", "C. them", "D. they"], correct: 0, explain: "Vị trí cuối đứng độc lập đại diện cho 'their pictures' -> chọn Đại từ sở hữu 'theirs'." },
+                    { id: 31, type: "text", question: "Rewrite: There is a little yogurt in this carton. (MUCH) -> There isn't ______.", answer: "much yogurt in this carton.", explain: "There is a little = There isn't much + N không đếm được." }
+                ]
+            },
+            {
+                id: 6,
+                title: "ĐỀ TỰ LUYỆN SỐ 06",
+                subtitle: "Trường Học & Nguồn Năng Lượng - Đề 6",
+                vocabulary: [
+                    { word: "celebrate", type: "(v)", meaning: "kỉ niệm, tổ chức", example: "We celebrate Teachers' Day on Nov 20th." },
+                    { word: "entrance exam", type: "(n)", meaning: "kì thi đầu vào", example: "She passed the high school entrance exam." },
+                    { word: "equipment", type: "(n)", meaning: "đồ dùng, thiết bị", example: "The lab has modern science equipment." },
+                    { word: "facility", type: "(n)", meaning: "tiện nghi, cơ sở vật chất", example: "The school offers excellent sports facilities." },
+                    { word: "gifted", type: "(adj)", meaning: "năng khiếu, tài năng", example: "Quoc Hoc Hue is a school for gifted students." },
+                    { word: "laboratory", type: "(n)", meaning: "phòng thí nghiệm", example: "We do physics experiments in the laboratory." },
+                    { word: "lower secondary school", type: "(n)", meaning: "trường THCS", example: "Phu Do is a famous lower secondary school." },
+                    { word: "midterm", type: "(adj)", meaning: "giữa học kì", example: "We are preparing for the midterm test." },
+                    { word: "outdoor", type: "(adj)", meaning: "ngoài trời", example: "Students enjoy outdoor sports activities." },
+                    { word: "projector", type: "(n)", meaning: "máy chiếu", example: "The teacher uses a projector in class." },
+                    { word: "resource", type: "(n)", meaning: "tài nguyên", example: "Water and sunlight are natural resources." },
+                    { word: "share", type: "(v)", meaning: "chia sẻ", example: "Students share textbooks with each other." },
+                    { word: "talented", type: "(adj)", meaning: "tài năng", example: "He is a very talented musician." },
+                    { word: "well-known", type: "(adj)", meaning: "nổi tiếng", example: "The school is well-known for its achievements." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. st**ai**r / B. rep**ai**r / C. tr**ai**n / D. f**ai**r", options: ["A. st**ai**r", "B. rep**ai**r", "C. tr**ai**n", "D. f**ai**r"], correct: 2, explain: "'train' phát âm /eɪ/, các từ còn lại phát âm /eə/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. h**ea**lthy / B. br**ea**d / C. ah**ea**d / D. n**ea**rest", options: ["A. h**ea**lthy", "B. br**ea**d", "C. ah**ea**d", "D. n**ea**rest"], correct: 3, explain: "'nearest' phát âm /ɪə/, các từ khác phát âm /e/." },
+                    { id: 3, type: "mc", question: "Stress: A. solar / B. hydro / C. prepare / D. gripping", options: ["A. solar", "B. hydro", "C. prepare", "D. gripping"], correct: 2, explain: "Động từ 'prepare' nhấn âm 2, các từ khác nhấn âm 1." },
+                    { id: 4, type: "mc", question: "Stress: A. recycle / B. expensive / C. energy / D. polluting", options: ["A. recycle", "B. expensive", "C. energy", "D. polluting"], correct: 2, explain: "'energy' nhấn âm 1, các từ còn lại nhấn âm 2." },
+                    { id: 5, type: "mc", question: "In the future we _________ drive normal cars any more.", options: ["A. need", "B. aren’t", "C. won’t", "D. is"], correct: 2, explain: "Dự đoán tương lai phủ định: 'won't drive' (sẽ không lái)." },
+                    { id: 6, type: "mc", question: "The shoes are mine. They are not ___.", options: ["A. hers’", "B. hers shoes", "C. her shoes", "D. her"], correct: 3, explain: "Dùng tính từ/đại từ sở hữu đúng dạng -> 'her' (không phải của cô ấy)." }
+                ]
+            },
+            {
+                id: 7,
+                title: "ĐỀ TỰ LUYỆN SỐ 07",
+                subtitle: "Giao Thông & An Toàn Đường Bộ - Đề 7",
+                vocabulary: [
+                    { word: "bumpy", type: "(adj)", meaning: "lồi lõm, nhiều ổ gà", example: "The road to the village is bumpy." },
+                    { word: "distance", type: "(n)", meaning: "khoảng cách", example: "What is the distance between Hanoi and Hue?" },
+                    { word: "fine", type: "(v)", meaning: "phạt tiền", example: "The police fined him for speeding." },
+                    { word: "handlebars", type: "(n)", meaning: "tay lái, ghi đông", example: "Keep both hands on the handlebars." },
+                    { word: "lane", type: "(n)", meaning: "làn đường", example: "Bicycles must travel in the bike lane." },
+                    { word: "obey traffic rules", type: "(v)", meaning: "tuân theo luật giao thông", example: "All road users must obey traffic rules." },
+                    { word: "passenger", type: "(n)", meaning: "hành khách", example: "Passengers must fasten their seatbelts." },
+                    { word: "pavement", type: "(n)", meaning: "vỉa hè cho người đi bộ", example: "Pedestrians should walk on the pavement." },
+                    { word: "pedestrian", type: "(n)", meaning: "người đi bộ", example: "Drivers must stop for pedestrians." },
+                    { word: "road sign", type: "(n)", meaning: "biển báo giao thông", example: "Learn road signs before driving." },
+                    { word: "seatbelt", type: "(n)", meaning: "đai an toàn", example: "Always wear a seatbelt in a car." },
+                    { word: "traffic jam", type: "(n)", meaning: "tắc đường, kẹt xe", example: "Traffic jams happen during rush hours." },
+                    { word: "vehicle", type: "(n)", meaning: "phương tiện giao thông", example: "Cars and buses are public vehicles." },
+                    { word: "zebra crossing", type: "(n)", meaning: "vạch kẻ cho người đi bộ sang đường", example: "Cross the street at the zebra crossing." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. c**o**medy / B. h**o**rror / C. sh**o**cking / D. hydr**o**", options: ["A. c**o**medy", "B. h**o**rror", "C. sh**o**cking", "D. hydr**o**"], correct: 3, explain: "'hydro' phát âm /aɪ/, các từ gạch chân '-o-' khác phát âm /ɒ/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. r**e**cipe / B. **e**ntrance / C. p**e**nguin / D. **e**njoyable", options: ["A. r**e**cipe", "B. **e**ntrance", "C. p**e**nguin", "D. **e**njoyable"], correct: 3, explain: "'enjoyable' phát âm /ɪ/, các từ gạch chân '-e-' khác phát âm /e/." },
+                    { id: 3, type: "mc", question: "Stress: A. costume / B. parade / C. perform / D. gather", options: ["A. costume", "B. parade", "C. perform", "D. gather"], correct: 0, explain: "'costume' nhấn âm 1, các từ khác nhấn âm 2." },
+                    { id: 4, type: "mc", question: "The students __________ road signs in the school yard now.", options: ["A. learn", "B. are learning", "C. learns", "D. is learning"], correct: 1, explain: "Dấu hiệu 'now' + Chủ ngữ 'The students' (số nhiều) -> dùng 'are learning'." },
+                    { id: 5, type: "mc", question: "We call sun, wind or water ____________ sources because we cannot run out of them.", options: ["A. plentiful", "B. non-renewable", "C. limited", "D. renewable"], correct: 3, explain: "Nguồn năng lượng từ mặt trời, gió, nước không bao giờ cạn kiệt -> 'renewable'." }
+                ]
+            },
+            {
+                id: 8,
+                title: "ĐỀ TỰ LUYỆN SỐ 08",
+                subtitle: "Phim Ảnh & Điện Ảnh - Đề 8",
+                vocabulary: [
+                    { word: "acting", type: "(n)", meaning: "diễn xuất", example: "The acting in that film was fantastic." },
+                    { word: "comedy", type: "(n)", meaning: "phim hài", example: "We laughed a lot while watching the comedy." },
+                    { word: "confusing", type: "(adj)", meaning: "khó hiểu, gây bối rối", example: "The plot of the movie was very confusing." },
+                    { word: "director", type: "(n)", meaning: "đạo diễn phim", example: "James Cameron is a famous movie director." },
+                    { word: "documentary", type: "(n)", meaning: "phim tài liệu", example: "I watched an interesting documentary about nature." },
+                    { word: "dull", type: "(adj)", meaning: "buồn tẻ, chán ngắt", example: "The lecture was dull and long." },
+                    { word: "fantasy", type: "(n)", meaning: "phim giả tưởng", example: "Harry Potter is a popular fantasy film." },
+                    { word: "frightening", type: "(adj)", meaning: "làm sợ hãi, rùng rợn", example: "The monster in the movie was frightening." },
+                    { word: "gripping", type: "(adj)", meaning: "hấp dẫn, cuốn hút", example: "The thriller had a gripping story." },
+                    { word: "horror film", type: "(n)", meaning: "phim kinh dị", example: "Don't watch horror films before going to bed." },
+                    { word: "moving", type: "(adj)", meaning: "cảm động", example: "It was a moving story about family love." },
+                    { word: "must-see", type: "(n)", meaning: "bộ phim hấp dẫn cần xem", example: "Avatar is a must-see movie." },
+                    { word: "review", type: "(n)", meaning: "bài phê bình đánh giá phim", example: "The film received positive reviews." },
+                    { word: "scary", type: "(adj)", meaning: "sợ hãi, rùng rợn", example: "I don't like scary movies." },
+                    { word: "science fiction", type: "(n)", meaning: "phim khoa học viễn tưởng", example: "Star Wars is a classic science fiction film." },
+                    { word: "shocking", type: "(adj)", meaning: "làm sửng sốt", example: "The end of the movie was shocking." },
+                    { word: "star", type: "(v)", meaning: "đóng vai chính", example: "She starred in many Hollywood films." },
+                    { word: "violent", type: "(adj)", meaning: "có nhiều cảnh bạo lực", example: "This movie is too violent for children." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. d**o**nate / B. s**o**lar / C. c**o**ntrol / D. h**o**meless", options: ["A. d**o**nate", "B. s**o**lar", "C. c**o**ntrol", "D. h**o**meless"], correct: 2, explain: "'control' phát âm /əʊ/ trọng âm rơi vào âm 2, các từ khác nhấn âm 1." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. m**u**sical / B. sc**u**lpture / C. un**u**sual / D. val**u**able", options: ["A. m**u**sical", "B. sc**u**lpture", "C. un**u**sual", "D. val**u**able"], correct: 1, explain: "'sculpture' phát âm /ʌ/, các từ còn lại phát âm /juː/." },
+                    { id: 3, type: "mc", question: "Stress: A. collect / B. tutor / C. provide / D. exchange", options: ["A. collect", "B. tutor", "C. provide", "D. exchange"], correct: 1, explain: "'tutor' nhấn âm 1, các động từ còn lại nhấn âm 2." },
+                    { id: 4, type: "mc", question: "Coal is a(n) ___________ energy source.", options: ["A. renewable", "B. non-renewable", "C. gripping", "D. friendly"], correct: 1, explain: "Than đá là nguồn năng lượng không tái tạo được -> 'non-renewable'." },
+                    { id: 5, type: "mc", question: "They are putting ______on the roof of the building to produce solar energy.", options: ["A. breezes", "B. solar panels", "C. light bulbs", "D. electrical appliances"], correct: 1, explain: "Lắp đặt tấm pin mặt trời trên mái nhà -> 'solar panels'." }
+                ]
+            },
+            {
+                id: 9,
+                title: "ĐỀ TỰ LUYỆN SỐ 09",
+                subtitle: "Lễ Hội & Văn Hóa Thế Giới - Đề 9",
+                vocabulary: [
+                    { word: "candy", type: "(n)", meaning: "kẹo", example: "Children ask for candy on Halloween." },
+                    { word: "carve", type: "(v)", meaning: "chạm, khắc", example: "They carve pumpkins to make jack-o'-lanterns." },
+                    { word: "costume", type: "(n)", meaning: "trang phục hóa trang", example: "People wear traditional costumes in the parade." },
+                    { word: "decorate", type: "(v)", meaning: "trang trí", example: "We decorate our house with lights for Tet." },
+                    { word: "Easter", type: "(n)", meaning: "Lễ Phục sinh", example: "Children hunt for eggs on Easter Sunday." },
+                    { word: "feast", type: "(n)", meaning: "bữa tiệc lớn", example: "Family members gather for a Thanksgiving feast." },
+                    { word: "fireworks display", type: "(n)", meaning: "màn bắn pháo hoa", example: "We watched the fireworks display on New Year's Eve." },
+                    { word: "float", type: "(n)", meaning: "xe diễu hành trang trí", example: "Colorful floats moved along the street." },
+                    { word: "folk dance", type: "(n)", meaning: "điệu nhảy / múa dân gian", example: "They performed a traditional folk dance." },
+                    { word: "Mid-Autumn Festival", type: "(n)", meaning: "Tết Trung thu", example: "Children carry lanterns during Mid-Autumn Festival." },
+                    { word: "parade", type: "(n)", meaning: "cuộc diễu hành", example: "The street parade attracted thousands of tourists." },
+                    { word: "prosperity", type: "(n)", meaning: "sự thịnh vượng, phồn vinh", example: "Red lanterns symbolise good luck and prosperity." },
+                    { word: "symbol", type: "(n)", meaning: "biểu tượng", example: "The peach blossom is a symbol of spring." },
+                    { word: "take part in", type: "(v)", meaning: "tham gia vào", example: "Many students take part in festival games." },
+                    { word: "Thanksgiving", type: "(n)", meaning: "Lễ Tạ ơn", example: "Thanksgiving is celebrated in North America." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation: A. fl**ou**r / B. c**ou**ntry / C. y**ou**ng / D. c**ou**sin", options: ["A. fl**ou**r", "B. c**ou**ntry", "C. y**ou**ng", "D. c**ou**sin"], correct: 0, explain: "'flour' phát âm /aʊər/, các từ đuôi -ou- khác phát âm /ʌ/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. tomorr**ow** / B. t**ow**er / C. cr**ow**ded / D. cl**ow**n", options: ["A. tomorr**ow**", "B. t**ow**er", "C. cr**ow**ded", "D. cl**ow**n"], correct: 0, explain: "'tomorrow' phát âm /əʊ/, các từ gạch chân -ow- khác phát âm /aʊ/." },
+                    { id: 3, type: "mc", question: "Paul Walker has won Oscar for the best ____________.", options: ["A. actor", "B. actress", "C. acting", "D. action"], correct: 0, explain: "Paul Walker là nam diễn viên -> chọn 'actor'." },
+                    { id: 4, type: "mc", question: "_________ the weather was bad, we enjoyed our trip.", options: ["A. Despite of", "B. Although", "C. In spite of", "D. However"], correct: 1, explain: "Mệnh đề S + V không có phẩy phía sau -> dùng 'Although'." }
+                ]
+            },
+            {
+                id: 10,
+                title: "ĐỀ TỰ LUYỆN SỐ 10",
+                subtitle: "Nguồn Năng Lượng & An Toàn Giao Thông - Đề 10",
+                vocabulary: [
+                    { word: "available", type: "(adj)", meaning: "sẵn có", example: "Solar energy is available everywhere." },
+                    { word: "electricity", type: "(n)", meaning: "điện năng", example: "Solar panels produce clean electricity." },
+                    { word: "energy", type: "(n)", meaning: "năng lượng", example: "We need energy to run machines." },
+                    { word: "hydro", type: "(adj)", meaning: "liên quan đến nước / thủy điện", example: "Hydro power comes from water energy." },
+                    { word: "light bulb", type: "(n)", meaning: "bóng đèn", example: "Use low-energy light bulbs to save power." },
+                    { word: "limited", type: "(adj)", meaning: "bị hạn chế, có hạn", example: "Fossil fuels are limited resources." },
+                    { word: "non-renewable", type: "(adj)", meaning: "không thể tái tạo", example: "Coal is a non-renewable energy source." },
+                    { word: "nuclear", type: "(adj)", meaning: "thuộc về hạt nhân", example: "Nuclear power can be dangerous if not managed well." },
+                    { word: "panel", type: "(n)", meaning: "tấm ghép / tấm pin", example: "Install solar panels on roof tops." },
+                    { word: "produce", type: "(v)", meaning: "sản xuất, tạo ra", example: "Wind turbines produce clean energy." },
+                    { word: "reduce", type: "(v)", meaning: "giảm thiểu", example: "Recycling helps reduce environmental pollution." },
+                    { word: "renewable", type: "(adj)", meaning: "có thể tái tạo", example: "Wind and sun are renewable sources." },
+                    { word: "replace", type: "(v)", meaning: "thay thế", example: "We will replace old bulbs with LEDs." },
+                    { word: "solar", type: "(adj)", meaning: "liên quan đến mặt trời", example: "Solar energy is clean and safe." },
+                    { word: "source", type: "(n)", meaning: "nguồn", example: "The sun is our main source of light." }
+                ],
+                questions: [
+                    { id: 1, type: "mc", question: "Pronunciation (-ed): A. watch**ed** / B. stopp**ed** / C. push**ed** / D. improv**ed**", options: ["A. watch**ed**", "B. stopp**ed**", "C. push**ed**", "D. improv**ed**"], correct: 3, explain: "'improved' tận cùng âm hữu thanh 'v' nên -ed phát âm /d/. Các từ còn lại phát âm /t/." },
+                    { id: 2, type: "mc", question: "Pronunciation: A. s**u**nset / B. vir**u**s / C. p**u**ppetry / D. b**u**tter", options: ["A. s**u**nset", "B. vir**u**s", "C. p**u**ppetry", "D. b**u**tter"], correct: 1, explain: "'virus' gạch chân 'u' phát âm /aɪ/, các từ còn lại phát âm /ʌ/." },
+                    { id: 3, type: "mc", question: "Film ___________ give instructions to actors and direct people to make films.", options: ["A. stars", "B. audiences", "C. directors", "D. critics"], correct: 2, explain: "Đạo diễn phim -> 'directors'." },
+                    { id: 4, type: "mc", question: "Flour is the main _________ in cakes.", options: ["A. recipe", "B. dish", "C. form", "D. ingredient"], correct: 3, explain: "Bột mì là nguyên liệu chính -> 'ingredient'." },
+                    { id: 5, type: "mc", question: "I have never felt as _________ as I did when I watched that horror film.", options: ["A. terrify", "B. terrified", "C. terrifying", "D. terrible"], correct: 1, explain: "Miêu tả cảm xúc con người dùng tính từ đuôi -ed -> 'terrified'." }
+                ]
+            }
+        ];
+
+
+        // ================= APP STATE MANAGEMENT =================
+        let currentTab = 'dashboard';
+        let activeExamIndex = 0;
+        let userAnswers = {};
+        let timerInterval = null;
+        let timeRemaining = 45 * 60; // 45 mins
+        let currentFCIndex = 0;
+        let currentFCList = [];
+        let isFlipped = false;
+
+        // ================= INIT FUNCTIONS =================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDashboardExams();
+            renderGrammarCards();
+            renderExamGrid();
+            populateFlashcardSelect();
+            loadFlashcards(1);
+        });
+
+        // Switch Tabs Logic
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Hide all tab sections
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            
+            // Unhighlight all navs
+            ['dashboard', 'grammar', 'flashcards', 'practice'].forEach(nav => {
+                const btn = document.getElementById(`nav-${nav}`);
+                if (btn) {
+                    btn.className = "px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-rose-600 hover:bg-rose-50 transition-all flex items-center space-x-2";
+                }
+            });
+
+            // Show active tab
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeNavBtn = document.getElementById(`nav-${tabName}`);
+            if (activeNavBtn) {
+                activeNavBtn.className = "px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center space-x-2 bg-rose-500 text-white shadow-md shadow-rose-200";
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================= RENDER GRAMMAR CARDS =================
+        function renderGrammarCards() {
+            const container = document.getElementById('grammar-cards-container');
+            container.innerHTML = GRAMMAR_DATABASE.map(g => `
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-purple-400 hover:shadow-lg transition space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">${g.tag}</span>
+                        <span class="text-xs font-bold text-gray-400">Chuyên đề ${g.id}</span>
+                    </div>
+
+                    <h3 class="font-bold text-gray-800 text-base font-cute">${g.title}</h3>
+
+                    <div class="p-3.5 rounded-xl bg-white border border-purple-100 text-xs text-gray-700 leading-relaxed">
+                        ${g.rule}
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100 text-xs text-rose-800 italic">
+                        <b>Ví dụ trong đề:</b><br>${g.example}
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start space-x-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                        <span><b>Mẹo ăn điểm:</b> ${g.tip}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= DASHBOARD RENDER =================
+        function renderDashboardExams() {
+            const container = document.getElementById('dashboard-exam-list');
+            container.innerHTML = EXAM_DATABASE.map((exam, idx) => `
+                <div class="glass-card rounded-2xl p-5 hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 font-bold text-xs">Ôn Hè Lớp 8</span>
+                            <span class="text-xs text-gray-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>45 phút</span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-lg mb-1 font-cute">${exam.title}</h3>
+                        <p class="text-xs text-gray-500 line-clamp-2 mb-4">${exam.subtitle}</p>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-3 border-t border-rose-100/60">
+                        <button onclick="startExam(${idx})" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-bold shadow-md shadow-rose-200 hover:opacity-95 transition">
+                            Làm Bài Thi
+                        </button>
+                        <button onclick="quickStudyVocab(${exam.id})" class="px-3.5 py-2.5 rounded-xl bg-purple-100 text-purple-600 hover:bg-purple-200 text-xs font-bold transition" title="Học từ vựng đề này">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderExamGrid() {
+            const container = document.getElementById('exam-grid-container');
+            container.innerHTML = EXAM_DATABASE.map((exam, idx) => `
+                <div class="glass-card rounded-2xl p-6 border border-rose-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold text-sm mb-3 shadow-md shadow-rose-200 font-cute">
+                            ${exam.id < 10 ? '0' + exam.id : exam.id}
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-lg mb-1 font-cute">${exam.title}</h3>
+                        <p class="text-xs text-gray-500 mb-4">${exam.subtitle}</p>
+                    </div>
+
+                    <button onclick="startExam(${idx})" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold shadow-sm transition">
+                        Bắt Đầu Thi
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ================= FLASHCARD SYSTEM =================
+        function populateFlashcardSelect() {
+            const select = document.getElementById('flashcard-test-select');
+            select.innerHTML = EXAM_DATABASE.map(e => `
+                <option value="${e.id}">${e.title} - ${e.subtitle}</option>
+            `).join('');
+        }
+
+        function loadFlashcards(testId) {
+            const test = EXAM_DATABASE.find(e => e.id == testId) || EXAM_DATABASE[0];
+            currentFCList = test.vocabulary || [];
+            currentFCIndex = 0;
+            isFlipped = false;
+            updateCardUI();
+        }
+
+        function updateCardUI() {
+            if (currentFCList.length === 0) return;
+            const currentWord = currentFCList[currentFCIndex];
+            
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+            isFlipped = false;
+
+            document.getElementById('fc-word').innerText = currentWord.word;
+            document.getElementById('fc-type').innerText = currentWord.type || '';
+            document.getElementById('fc-meaning').innerText = currentWord.meaning;
+            document.getElementById('fc-example').innerText = `"${currentWord.example || 'No example available'}"`;
+            document.getElementById('fc-counter').innerText = `${currentFCIndex + 1} / ${currentFCList.length}`;
+            
+            window.currentWord = currentWord;
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            if (currentFCIndex < currentFCList.length - 1) {
+                currentFCIndex++;
+                updateCardUI();
+            }
+        }
+
+        function prevCard() {
+            if (currentFCIndex > 0) {
+                currentFCIndex--;
+                updateCardUI();
+            }
+        }
+
+        function quickStudyVocab(testId) {
+            switchTab('flashcards');
+            document.getElementById('flashcard-test-select').value = testId;
+            loadFlashcards(testId);
+        }
+
+
+        // ================= EXAM / PRACTICE ENGINE =================
+        function startExam(index) {
+            activeExamIndex = index;
+            userAnswers = {};
+            timeRemaining = 45 * 60; // 45m
+
+            switchTab('practice');
+
+            document.getElementById('exam-select-view').classList.add('hidden');
+            document.getElementById('exam-result-view').classList.add('hidden');
+            document.getElementById('exam-active-view').classList.remove('hidden');
+
+            const exam = EXAM_DATABASE[index];
+            document.getElementById('active-test-title').innerText = exam.title;
+
+            renderExamQuestions(exam);
+            renderQuestionPalette(exam);
+            startTimer();
+        }
+
+        function renderExamQuestions(exam) {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = exam.questions.map((q, idx) => {
+                const qNum = idx + 1;
+                const formattedQuestion = formatHighlightText(q.question);
+
+                if (q.type === 'mc') {
+                    return `
+                        <div id="q-card-${qNum}" class="glass-card rounded-2xl p-6 border border-rose-100 transition">
+                            <div class="flex items-start justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 font-extrabold text-xs">
+                                    Câu ${qNum}
+                                </span>
+                                <button onclick="speakText('${q.question.replace(/'/g, "\\'").replace(/\*/g, '')}')" class="text-rose-400 hover:text-rose-600 text-sm" title="Nghe câu hỏi">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-4 leading-relaxed">${formattedQuestion}</h4>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                ${q.options.map((opt, optIdx) => {
+                                    const formattedOpt = formatHighlightText(opt);
+                                    return `
+                                        <label onclick="selectOption(${qNum}, ${optIdx})" id="opt-btn-${qNum}-${optIdx}" class="p-3.5 rounded-xl border border-gray-200 bg-white hover:bg-rose-50/50 cursor-pointer transition flex items-center space-x-3 text-sm">
+                                            <input type="radio" name="q-${qNum}" value="${optIdx}" class="hidden">
+                                            <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center text-xs text-white check-circle shrink-0"></div>
+                                            <span class="text-gray-700 font-medium">${formattedOpt}</span>
+                                        </label>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div id="q-card-${qNum}" class="glass-card rounded-2xl p-6 border border-purple-100 transition">
+                            <div class="flex items-start justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-extrabold text-xs">
+                                    Câu ${qNum} (Tự Luận / Viết Câu)
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-4 leading-relaxed">${formattedQuestion}</h4>
+
+                            <input type="text" oninput="inputAnswer(${qNum}, this.value)" placeholder="Gõ câu hoàn chỉnh của em ở đây..." class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm">
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function renderQuestionPalette(exam) {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = exam.questions.map((_, idx) => {
+                const qNum = idx + 1;
+                return `
+                    <button id="palette-btn-${qNum}" onclick="scrollToQuestion(${qNum})" class="w-9 h-9 rounded-xl border border-gray-200 bg-white text-gray-600 font-bold text-xs hover:border-rose-300 transition flex items-center justify-center">
+                        ${qNum}
+                    </button>
+                `;
+            }).join('');
+            updateAnsweredCount();
+        }
+
+        function selectOption(qNum, optIdx) {
+            userAnswers[qNum] = optIdx;
+
+            const exam = EXAM_DATABASE[activeExamIndex];
+            const q = exam.questions[qNum - 1];
+            q.options.forEach((_, i) => {
+                const btn = document.getElementById(`opt-btn-${qNum}-${i}`);
+                if (btn) {
+                    btn.className = "p-3.5 rounded-xl border border-gray-200 bg-white hover:bg-rose-50/50 cursor-pointer transition flex items-center space-x-3 text-sm";
+                    btn.querySelector('.check-circle').className = "w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center text-xs text-white check-circle shrink-0";
+                }
+            });
+
+            const activeBtn = document.getElementById(`opt-btn-${qNum}-${optIdx}`);
+            if (activeBtn) {
+                activeBtn.className = "p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50/80 cursor-pointer transition flex items-center space-x-3 text-sm font-semibold text-rose-700 shadow-sm";
+                activeBtn.querySelector('.check-circle').className = "w-5 h-5 rounded-full bg-rose-500 flex items-center justify-center text-xs text-white check-circle shrink-0";
+                activeBtn.querySelector('.check-circle').innerHTML = '<i class="fa-solid fa-check"></i>';
+            }
+
+            const paletteBtn = document.getElementById(`palette-btn-${qNum}`);
+            if (paletteBtn) {
+                paletteBtn.className = "w-9 h-9 rounded-xl bg-rose-500 text-white font-bold text-xs shadow-sm flex items-center justify-center";
+            }
+
+            updateAnsweredCount();
+        }
+
+        function inputAnswer(qNum, value) {
+            if (value.trim() !== '') {
+                userAnswers[qNum] = value.trim();
+                const paletteBtn = document.getElementById(`palette-btn-${qNum}`);
+                if (paletteBtn) {
+                    paletteBtn.className = "w-9 h-9 rounded-xl bg-purple-500 text-white font-bold text-xs shadow-sm flex items-center justify-center";
+                }
+            } else {
+                delete userAnswers[qNum];
+                const paletteBtn = document.getElementById(`palette-btn-${qNum}`);
+                if (paletteBtn) {
+                    paletteBtn.className = "w-9 h-9 rounded-xl border border-gray-200 bg-white text-gray-600 font-bold text-xs flex items-center justify-center";
+                }
+            }
+            updateAnsweredCount();
+        }
+
+        function updateAnsweredCount() {
+            const exam = EXAM_DATABASE[activeExamIndex];
+            const total = exam.questions.length;
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answered-count-badge').innerText = `${answered}/${total}`;
+        }
+
+        function scrollToQuestion(qNum) {
+            const card = document.getElementById(`q-card-${qNum}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('exam-timer').innerText = `${mins < 10 ? '0' + mins : mins}:${secs < 10 ? '0' + secs : secs}`;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Hết giờ làm bài! Hệ thống tự động nộp bài thi.");
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function confirmCancelExam() {
+            if (confirm("Em có chắc chắn muốn hủy bài làm này không?")) {
+                clearInterval(timerInterval);
+                document.getElementById('exam-active-view').classList.add('hidden');
+                document.getElementById('exam-select-view').classList.remove('hidden');
+            }
+        }
+
+        // ================= SUBMIT & EXPLANATION DISPLAY =================
+        function submitExam() {
+            clearInterval(timerInterval);
+            const exam = EXAM_DATABASE[activeExamIndex];
+            let correctCount = 0;
+
+            exam.questions.forEach((q, idx) => {
+                const qNum = idx + 1;
+                const userAns = userAnswers[qNum];
+
+                if (q.type === 'mc') {
+                    if (userAns !== undefined && parseInt(userAns) === q.correct) {
+                        correctCount++;
+                    }
+                } else if (q.type === 'text') {
+                    if (userAns && userAns.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s+/g, '') === q.answer.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s+/g, '')) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            const total = exam.questions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            document.getElementById('exam-active-view').classList.add('hidden');
+            document.getElementById('exam-result-view').classList.remove('hidden');
+
+            document.getElementById('score-percentage').innerText = `${percentage}%`;
+            document.getElementById('score-count').innerText = `${correctCount} / ${total}`;
+
+            renderDetailedSolutions(exam);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderDetailedSolutions(exam) {
+            const container = document.getElementById('solutions-container');
+            container.innerHTML = exam.questions.map((q, idx) => {
+                const qNum = idx + 1;
+                const userAns = userAnswers[qNum];
+                let isCorrect = false;
+
+                if (q.type === 'mc') {
+                    isCorrect = (userAns !== undefined && parseInt(userAns) === q.correct);
+                } else {
+                    isCorrect = (userAns && userAns.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s+/g, '') === q.answer.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s+/g, ''));
+                }
+
+                const formattedQuestion = formatHighlightText(q.question);
+
+                return `
+                    <div class="glass-card rounded-2xl p-6 border-l-4 ${isCorrect ? 'border-emerald-400 bg-emerald-50/20' : 'border-rose-400 bg-rose-50/20'} space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} font-bold text-xs">
+                                    Câu ${qNum}: ${isCorrect ? 'ĐÚNG ✨' : 'CHƯA ĐÚNG ❌'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <h4 class="font-bold text-gray-800 text-sm sm:text-base">${formattedQuestion}</h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-white border border-gray-200">
+                                <span class="text-gray-400 block font-semibold mb-1">ĐÁP ÁN CỦA EM:</span>
+                                <span class="font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-500'}">
+                                    ${q.type === 'mc' ? (userAns !== undefined ? formatHighlightText(q.options[userAns]) : 'Chưa trả lời') : (userAns || 'Bỏ trống')}
+                                </span>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-emerald-600 block font-semibold mb-1">ĐÁP ÁN CHUẨN PREP:</span>
+                                <span class="font-bold text-emerald-700">
+                                    ${q.type === 'mc' ? formatHighlightText(q.options[q.correct]) : q.answer}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-100 text-xs text-gray-700 space-y-1">
+                            <div class="font-bold text-purple-700 flex items-center space-x-1">
+                                <i class="fa-solid fa-lightbulb text-amber-400"></i>
+                                <span>Giải thích chi tiết dễ hiểu:</span>
+                            </div>
+                            <p class="leading-relaxed pl-5">${q.explain}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retakeExam() {
+            startExam(activeExamIndex);
+        }
+
+        function backToExamList() {
+            document.getElementById('exam-result-view').classList.add('hidden');
+            document.getElementById('exam-select-view').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
